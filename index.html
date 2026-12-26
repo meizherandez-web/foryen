@@ -319,6 +319,30 @@ input::placeholder {
   margin-top:24px;
 }
 
+.music-box {
+  max-width:400px;
+  margin:30px auto;
+  padding:18px;
+  background:#f8e9dc;
+  border:1px solid #d8b477;
+  border-radius:12px;
+  text-align:center;
+}
+
+.music-box p {
+  color:#762b40;
+  font-size:14px;
+  margin:0 0 12px;
+}
+
+.music-box iframe {
+  display:block;
+  width:100%;
+  height:180px;
+  border:0;
+  border-radius:8px;
+}
+
 .snow {
   position:fixed;
   inset:0;
@@ -465,6 +489,17 @@ input::placeholder {
     <h2>Merry Christmas, Bub</h2>
     <div class="date">A little letter from Ali · 2026</div>
 
+    <div class="music-box">
+      <p>♡ A little music for you ♡</p>
+      <iframe
+        id="butterfliesMusic"
+        src=""
+        title="Butterflies by RINI"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+
     <p>Hi, bub! ❤️</p>
 
     <p>I made something special for you. It’s a little website that I personally made just for you, with a letter inside filled with all the things I want you to know. I know it’s just a simple thing, but I hope you appreciate the time and effort I put into making it. I just wanted to give you something different, something you can look back on whenever you miss me or need a reminder of how much I love you. I hope you like it, baby. This one’s made with so much love, just for you.</p>
@@ -493,20 +528,6 @@ input::placeholder {
     <div class="ornament">♥ ♥ ♥</div>
   </article>
 </section>
-
-<!-- MUSIC PLAYER: RINI - BUTTERFLIES -->
-<div id="musicContainer"
-     style="position:fixed;width:1px;height:1px;overflow:hidden;bottom:0;left:0;">
-  <iframe
-    id="butterfliesMusic"
-    width="1"
-    height="1"
-    src=""
-    title="Butterflies by RINI"
-    allow="autoplay; encrypted-media"
-    referrerpolicy="strict-origin-when-cross-origin">
-  </iframe>
-</div>
 
 <script>
 const screens = [
@@ -593,7 +614,6 @@ function openLetter() {
   document.getElementById('tapText')
     .textContent = 'Opening your letter…';
 
-  // Start RINI - Butterflies
   const music = document.getElementById('butterfliesMusic');
 
   music.src =
