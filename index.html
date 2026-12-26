@@ -319,30 +319,6 @@ input::placeholder {
   margin-top:24px;
 }
 
-.music-box {
-  max-width:400px;
-  margin:30px auto;
-  padding:18px;
-  background:#f8e9dc;
-  border:1px solid #d8b477;
-  border-radius:12px;
-  text-align:center;
-}
-
-.music-box p {
-  color:#762b40;
-  font-size:14px;
-  margin:0 0 12px;
-}
-
-.music-box iframe {
-  display:block;
-  width:100%;
-  height:180px;
-  border:0;
-  border-radius:8px;
-}
-
 .snow {
   position:fixed;
   inset:0;
@@ -489,17 +465,6 @@ input::placeholder {
     <h2>Merry Christmas, Bub</h2>
     <div class="date">A little letter from Ali · 2026</div>
 
-    <div class="music-box">
-      <p>♡ A little music for you ♡</p>
-      <iframe
-        id="butterfliesMusic"
-        src=""
-        title="Butterflies by RINI"
-        allow="autoplay; encrypted-media"
-        allowfullscreen>
-      </iframe>
-    </div>
-
     <p>Hi, bub! ❤️</p>
 
     <p>I made something special for you. It’s a little website that I personally made just for you, with a letter inside filled with all the things I want you to know. I know it’s just a simple thing, but I hope you appreciate the time and effort I put into making it. I just wanted to give you something different, something you can look back on whenever you miss me or need a reminder of how much I love you. I hope you like it, baby. This one’s made with so much love, just for you.</p>
@@ -600,7 +565,15 @@ document.getElementById('continueBtn')
   showScreen('envelopeScreen');
 });
 
-// Open letter and start music
+// Music
+const music = new Audio(
+  'RINI%20-%20Butterflies%20(Visualizer)%202.mp3'
+);
+
+music.loop = true;
+music.volume = 0.7;
+
+// Open letter and play music
 let letterOpened = false;
 
 function openLetter() {
@@ -614,10 +587,9 @@ function openLetter() {
   document.getElementById('tapText')
     .textContent = 'Opening your letter…';
 
-  const music = document.getElementById('butterfliesMusic');
-
-  music.src =
-    'https://www.youtube.com/embed/-iM_QrVOCzE?autoplay=1&loop=1&playlist=-iM_QrVOCzE';
+  music.play().catch(error => {
+    console.log('Music playback could not start:', error);
+  });
 
   setTimeout(() => {
     showScreen('letterScreen');
